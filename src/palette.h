@@ -2,7 +2,6 @@
 
 #define PALETTE_NUM_COLORS 8
 
-/* Palette indices for the 8 colors above (light to dark). */
 enum {
 	PAL_CREAM = 0,        /* #fff5de */
 	PAL_LIGHT_GREEN = 1,  /* #e0eb8d */
@@ -14,8 +13,7 @@ enum {
 	PAL_NEAR_BLACK = 7,   /* #1b101f */
 };
 
-/* Writes one entry into the VGA DAC. r/g/b are 0..255; the hardware DAC is
- * 6 bits per channel, so only the top 6 bits are used. */
+/* Writes one entry into the VGA DAC. r/g/b are 0..255 */
 void set_palette_entry(int index, unsigned char r, unsigned char g, unsigned char b);
 
 /* Loads the palette into DAC entries 0..7 */

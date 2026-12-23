@@ -1,7 +1,13 @@
 #include <sys/farptr.h>
-#include <go32.h> /* _dos_ds */
+#include <go32.h>   /* _dos_ds */
+#include <string.h> /* memset */
 #include "font16x16.h"
 #include "graphics.h"
+#include "palette.h"
+
+void clear_screen() {
+	draw_rectFull(0, 0, 320, 200, PAL_NEAR_BLACK);
+}
 
 void draw_rect(int x, int y, int w, int h, unsigned char color) {
 	int i, j;
@@ -15,11 +21,12 @@ void draw_rect(int x, int y, int w, int h, unsigned char color) {
 }
 
 void draw_rectFull(int x, int y, int w, int h, unsigned char color) {
-	int i, j;
+	static unsigned char row[320];
+	int j;
+	memset(row, color, w);
 	for (j = 0; j < h; j++) {
-		for (i = 0; i < w; i++) {
-			_farpokeb(_dos_ds, 0xa0000 + (x + i) + (y + j) * 320, color);
-		}
+		// copy row buffer color to framebuffer target address at once
+		dosmemput(row, w, 0xa0000 + x + (y + j) * 320);
 	}
 }
 
