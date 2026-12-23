@@ -16,14 +16,14 @@
         },
         {
             "type": "node-terminal",
-            "name": "DOS run target",
+            "name": "DOS run target (Release)",
             "request": "launch",
-            "command": "cmake --build build && ${userHome}/.dos/dosbox-x/dosbox-x -conf ${userHome}/.dos/dosbox-x.conf -fastlaunch -exit ${command:cmake.getLaunchTargetPath}.exe && exit",
+            "command": "cmake --build build-release && ${userHome}/.dos/dosbox-x/dosbox-x -conf ${userHome}/.dos/dosbox-x.conf -fastlaunch -exit ${workspaceFolder}/build-release/main.exe && exit",
             "windows": {
-                "name": "DOS run target",
+                "name": "DOS run target (Release)",
                 "type": "node-terminal",
                 "request": "launch",
-                "command": ".vscode/run-windows.bat ${userHome} ${command:cmake.getLaunchTargetPath}; exit",
+                "command": ".vscode/run-windows.bat ${userHome} ${workspaceFolder}/build-release/main; exit",
                 "cwd": "${workspaceFolder}"
             }
         }

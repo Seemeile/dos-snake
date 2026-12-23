@@ -12,6 +12,18 @@ Requires CMake, Ninja and a DJGPP toolchain file passed via
     cmake -B build -DCMAKE_TOOLCHAIN_FILE=/path/to/toolchain-djgpp.cmake
     cmake --build build
 
+There are two build directories for the two VS Code launch configurations:
+
+- `build/` (Debug): contains the GDB stub, so the game prints
+  "Waiting for debugger..." and halts until GDB connects to `localhost:5123`.
+  Use the "DOS debug target" configuration.
+- `build-release/` (Release, `NDEBUG`): the stub is compiled out and the game
+  starts immediately. Use the "DOS run target (Release)" configuration, or
+  build it manually with:
+
+      cmake -B build-release -DCMAKE_TOOLCHAIN_FILE=/path/to/toolchain-djgpp.cmake -DCMAKE_BUILD_TYPE=Release
+      cmake --build build-release
+
 ## Font
 
 `src/font16x16.h` is a generated 16x16 bitmap font (ASCII 32..127), rendered
