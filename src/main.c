@@ -1,5 +1,7 @@
 #include <bios.h>
+#include <dos.h>
 #include <dpmi.h>
+#include <stdlib.h>
 #include "graphics.h"
 
 #define GDB_IMPLEMENTATION
@@ -11,6 +13,9 @@ void set_video_mode(int mode) {
 	__dpmi_int(0x10, &regs);
 }
 
+void update(void) {
+	draw_rect(30, 3, 30, 30, rand() % 256);
+}
 
 int main(void) {
 	gdb_start();
@@ -20,13 +25,15 @@ int main(void) {
 
 	draw_text(250, 10, "Snake", 15, 1);
 
-	// Draw 200 pixels each iteration until a key is pressed
+	// Update every ~300 ms until a key is pressed
 	while (!kbhit()) {
-		draw_rect(30, 3, 30, 30, 3);
+		update();
 
 		// Set a GDB checkpoint, needed to receive interrupt commands
 		// from the debugger. You should do this in all your game loops.
 		gdb_checkpoint();
+
+		delay(300);
 	}
 
 	return 0;
