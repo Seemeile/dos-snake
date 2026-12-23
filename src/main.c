@@ -2,6 +2,7 @@
 #include <dos.h>
 #include <dpmi.h>
 #include <stdlib.h>
+#include <keys.h>
 #include "graphics.h"
 
 #define GDB_IMPLEMENTATION
@@ -18,23 +19,44 @@ void update(void) {
 }
 
 int main(void) {
-	gdb_start();
+	gdb_start();// debugger
 
 	// Go mode 0x13!
 	set_video_mode(0x13);
 
 	draw_text(250, 10, "Snake", 15, 1);
 
-	// Update every ~300 ms until a key is pressed
-	while (!kbhit()) {
+	int running = true;
+
+	while (running) {
+		while (kbhit()) {
+			int key = getxkey();
+			switch (key) {
+				case K_Escape: {
+					running = false;
+					break;
+				}
+				case K_Up: {
+					/* todo */
+					break;
+				}
+				case K_Down: {
+					/* todo */
+					break;
+				}
+				case K_Left: {
+					/* todo */
+					break;
+				}
+				case K_Right: {
+					/* todo */
+					break;
+				}
+			}
+		}
 		update();
-
-		// Set a GDB checkpoint, needed to receive interrupt commands
-		// from the debugger. You should do this in all your game loops.
-		gdb_checkpoint();
-
+		gdb_checkpoint();// debugger
 		delay(300);
 	}
-
 	return 0;
 }
