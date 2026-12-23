@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <keys.h>
 #include "graphics.h"
+#include "palette.h"
 
 #define GDB_IMPLEMENTATION
 #include "gdbstub.h"
@@ -15,16 +16,19 @@ void set_video_mode(int mode) {
 }
 
 void update(void) {
-	draw_rect(30, 3, 30, 30, rand() % 256);
+	draw_rect(30, 3, 30, 30, rand() % PALETTE_NUM_COLORS);
 }
 
 int main(void) {
 	gdb_start();// debugger
 
-	// Go mode 0x13!
+	// mode 13, 256 colors
 	set_video_mode(0x13);
+	init_palette();
 
-	draw_text(250, 10, "Snake", 15, 1);
+	draw_rectFull(0, 0, 320, 200, PAL_NEAR_BLACK);
+	draw_text(252, 10, "Snake", PAL_CREAM, 1);
+	draw_rect(0, 0, 250, 200, PAL_DARK_TEAL);
 
 	int running = true;
 
